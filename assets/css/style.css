@@ -1,0 +1,237 @@
+@font-face{font-family:"Noto Kufi Arabic";font-style:normal;font-weight:100 900;font-display:swap;src:url("../fonts/kufi-var.woff2") format("woff2")}
+@font-face{font-family:"Noto Naskh Arabic";font-style:normal;font-weight:400 700;font-display:swap;src:url("../fonts/naskh-var.woff2") format("woff2")}
+
+/* دكتور محمد أبو علي — صفحة الجذر.
+   نفس لوحة الألوان والخطوط التي في الموقع الكامل، بتكوين مستقل:
+   صفحة مدخل واحدة، لا نسخة من الصفحة الرئيسية. */
+
+:root{
+  --bg:#faf7f0;
+  --bg-alt:#f3eee2;
+  --surface:#fffdf8;
+  --ink:#16211f;
+  --ink-soft:#4c5b57;
+  --green:#0e3b36;
+  --green-2:#17524a;
+  --gold:#a97f34;
+  --gold-light:#e3c07a;
+  --line:#e4dccb;
+  --radius:16px;
+  --font-body:"Noto Naskh Arabic","Noto Naskh Arabic UI",serif;
+  --font-head:"Noto Kufi Arabic","Noto Sans Arabic",sans-serif;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+
+html{-webkit-text-size-adjust:100%}
+
+body{
+  margin:0;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--font-body);
+  font-size:clamp(17px,.55vw + 15.5px,19px);
+  line-height:1.95;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  background-image:radial-gradient(circle at 50% 0%,rgba(169,127,52,.07),transparent 55%);
+}
+
+.skip-link{
+  position:absolute;
+  inset-inline-start:-9999px;
+  top:0;
+  background:var(--green);
+  color:#fdf8ee;
+  padding:12px 20px;
+  z-index:10;
+  font-family:var(--font-head);
+  font-size:.9rem;
+}
+.skip-link:focus{inset-inline-start:12px;top:12px}
+
+.page{
+  flex:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:clamp(32px,6vw,72px) clamp(20px,5vw,40px);
+}
+
+.frame{
+  width:100%;
+  max-width:720px;
+  text-align:center;
+}
+
+.seal{
+  width:64px;
+  height:64px;
+  margin:0 auto 26px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  background:var(--green);
+  color:var(--gold-light);
+  font-family:var(--font-head);
+  font-size:1.6rem;
+  font-weight:700;
+  letter-spacing:.02em;
+  box-shadow:0 0 0 1px rgba(169,127,52,.5),0 0 0 8px rgba(169,127,52,.10);
+}
+
+.eyebrow{
+  margin:0 0 10px;
+  font-family:var(--font-head);
+  font-size:.78rem;
+  font-weight:600;
+  letter-spacing:.22em;
+  color:var(--gold);
+}
+
+h1{
+  margin:0;
+  font-family:var(--font-head);
+  font-weight:700;
+  font-size:clamp(2rem,1.2vw + 1.6rem,3.1rem);
+  line-height:1.3;
+  letter-spacing:-.01em;
+  color:var(--green);
+}
+
+.rule{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  margin:22px 0 20px;
+}
+.rule::before,.rule::after{
+  content:"";
+  height:1px;
+  width:min(88px,18vw);
+}
+.rule::before{background:linear-gradient(to left,transparent,#d6cbb2)}
+.rule::after{background:linear-gradient(to right,transparent,#d6cbb2)}
+.rule span{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:var(--gold);
+  opacity:.85;
+}
+
+.role{
+  margin:0 0 6px;
+  font-size:1.08rem;
+  color:var(--ink);
+}
+.cred{
+  margin:0;
+  font-size:.95rem;
+  color:var(--ink-soft);
+}
+
+.intro{
+  margin:26px auto 0;
+  max-width:34em;
+  color:var(--ink-soft);
+  font-size:1rem;
+}
+
+.doors{
+  margin-top:34px;
+  display:grid;
+  gap:12px;
+  text-align:start;
+}
+
+.door{
+  display:block;
+  padding:18px 22px;
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  background:var(--surface);
+  color:inherit;
+  text-decoration:none;
+  transition:border-color .18s ease,transform .18s ease,box-shadow .18s ease,background-color .18s ease;
+}
+.door:hover,.door:focus-visible{
+  border-color:var(--gold);
+  transform:translateY(-2px);
+  box-shadow:0 10px 26px -18px rgba(14,59,54,.55);
+  outline:none;
+}
+.door:focus-visible{box-shadow:0 0 0 3px rgba(169,127,52,.35)}
+
+.door-kicker{
+  display:block;
+  font-family:var(--font-head);
+  font-size:.72rem;
+  font-weight:600;
+  letter-spacing:.16em;
+  color:var(--gold);
+  margin-bottom:4px;
+}
+.door strong{
+  display:block;
+  font-family:var(--font-head);
+  font-weight:600;
+  font-size:1rem;
+  line-height:1.6;
+  color:var(--green);
+}
+.door-note{
+  display:block;
+  margin-top:4px;
+  font-size:.88rem;
+  color:var(--ink-soft);
+  line-height:1.7;
+}
+
+.door-main{
+  background:var(--green);
+  border-color:var(--green);
+}
+.door-main .door-kicker{color:var(--gold-light)}
+.door-main strong{color:#fdf8ee;font-size:1.05rem}
+.door-main .door-note{color:rgba(253,248,238,.78)}
+.door-main:hover,.door-main:focus-visible{
+  border-color:var(--gold);
+  background:var(--green-2);
+  box-shadow:0 16px 32px -20px rgba(14,59,54,.75);
+}
+
+.latin{
+  margin:30px 0 0;
+  font-size:.82rem;
+  letter-spacing:.01em;
+  color:var(--ink-soft);
+  opacity:.75;
+}
+
+.site-footer{
+  border-top:1px solid var(--line);
+  background:var(--bg-alt);
+  padding:20px clamp(20px,5vw,40px);
+  text-align:center;
+}
+.site-footer p{
+  margin:0;
+  font-size:.82rem;
+  color:var(--ink-soft);
+}
+
+@media (max-width:520px){
+  .frame{max-width:100%}
+  .door{padding:16px 18px}
+  .intro{margin-top:22px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .door{transition:none}
+  .door:hover,.door:focus-visible{transform:none}
+}
